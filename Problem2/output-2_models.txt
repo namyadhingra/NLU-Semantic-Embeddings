@@ -1,0 +1,46 @@
+------------------------------------------------------------
+  MODEL SUMMARIES:
+
+  VanillaRNN
+    trainable params : 25,566
+    embed dim        : 32
+    hidden size      : 128
+    num layers       : 1
+
+VanillaRNN(
+  (embedding): Embedding(30, 32, padding_idx=0)
+  (rnn): RNN(32, 128, batch_first=True)
+  (fc): Linear(in_features=128, out_features=30, bias=True)
+  (dropout): Dropout(p=0.3, inplace=False)
+)
+
+
+  BLSTM
+    trainable params : 174,558
+    embed dim        : 32
+    hidden size      : 128
+    num layers       : 1
+
+BidirectionalLSTM(
+  (embedding): Embedding(30, 32, padding_idx=0)
+  (lstm): LSTM(32, 128, batch_first=True, bidirectional=True)
+  (fc): Linear(in_features=256, out_features=30, bias=True)
+  (dropout): Dropout(p=0.3, inplace=False)
+)
+
+
+  AttentionRNN
+    trainable params : 62,302
+    embed dim        : 32
+    hidden size      : 128
+    num layers       : 1
+
+AttentionRNN(
+  (embedding): Embedding(30, 32, padding_idx=0)
+  (rnn): RNN(32, 128, batch_first=True)
+  (attn_W1): Linear(in_features=128, out_features=128, bias=False)
+  (attn_W2): Linear(in_features=128, out_features=128, bias=False)
+  (attn_v): Linear(in_features=128, out_features=1, bias=False)
+  (fc): Linear(in_features=256, out_features=30, bias=True)
+  (dropout): Dropout(p=0.3, inplace=False)
+)

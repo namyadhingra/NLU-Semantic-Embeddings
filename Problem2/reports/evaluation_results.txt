@@ -1,0 +1,14 @@
+------------------------------------------------------------
+  QUANTITATIVE EVALUATION RESULTS
+------------------------------------------------------------
+
+  model                  novelty rate    diversity   avg length
+------------------------------------------------------------
+  VanillaRNN                    85.0%        96.5%        5.92
+  BLSTM                         76.5%        97.5%        5.84
+  AttentionRNN                  87.5%        98.0%        5.97
+------------------------------------------------------------
+
+  Novelty rate  = % of generated names not in training data
+  Diversity     = % of generated names that are unique
+  Average length = mean number of characters per name

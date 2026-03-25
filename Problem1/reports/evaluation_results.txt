@@ -1,0 +1,480 @@
+=================================================================
+  MODEL: cbow_dim100_win3_neg5  [CBOW]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        excellence                 0.7978
+                  consultation               0.7760
+                  consisting                 0.7747
+                  proposal                   0.7743
+                  chosen                     0.7719
+
+  student         need                       0.9103
+                  assistantship              0.9028
+                  submit                     0.9025
+                  intimated                  0.8905
+                  restart                    0.8889
+
+  phd             mtech                      0.9225
+                  joining                    0.9204
+                  philosophy                 0.9159
+                  school                     0.9075
+                  recognized                 0.8989
+
+  exam            resubmit                   0.9526
+                  them                       0.9517
+                  scholarship                0.9480
+                  panel                      0.9474
+                  accepted                   0.9453
+
+  grade           letter                     0.9467
+                  card                       0.9422
+                  satisfactory               0.9383
+                  average                    0.9262
+                  weighted                   0.9201
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    opportunities            0.9628
+    -> also:                          msc                      0.9500
+    -> also:                          letters                  0.9498
+
+  btech:undergraduate :: phd:?        mtech                    0.9044
+    -> also:                          admission                0.8936
+    -> also:                          ph                       0.8795
+
+  lecture:course :: thesis:?          student                  0.7355
+    -> also:                          terminated               0.7351
+    -> also:                          program                  0.7017
+
+  student:exam :: faculty:?           members                  0.8840
+    -> also:                          advisor                  0.8598
+    -> also:                          advisors                 0.8333
+
+
+=================================================================
+  MODEL: cbow_dim100_win5_neg5  [CBOW]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        proposal                   0.7730
+                  appoint                    0.7618
+                  expertise                  0.7516
+                  consultation               0.7501
+                  excellence                 0.7265
+
+  student         allowed                    0.9087
+                  assistantship              0.9049
+                  restart                    0.8954
+                  liable                     0.8926
+                  candidate                  0.8909
+
+  phd             selected                   0.9088
+                  amendment                  0.9027
+                  mtech                      0.8891
+                  joining                    0.8829
+                  nanyang                    0.8769
+
+  exam            quiz                       0.9576
+                  ordinarily                 0.9388
+                  fee                        0.9354
+                  sanctioned                 0.9314
+                  else                       0.9290
+
+  grade           satisfactory               0.9569
+                  letter                     0.9567
+                  pass                       0.9377
+                  card                       0.9284
+                  average                    0.9184
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    ds                       0.9346
+    -> also:                          linked                   0.9330
+    -> also:                          curriculum               0.9242
+
+  btech:undergraduate :: phd:?        admission                0.8775
+    -> also:                          enrolled                 0.8723
+    -> also:                          candidates               0.8574
+
+  lecture:course :: thesis:?          advise                   0.7507
+    -> also:                          terminated               0.7503
+    -> also:                          no                       0.7378
+
+  student:exam :: faculty:?           presence                 0.8829
+    -> also:                          members                  0.8778
+    -> also:                          standing                 0.8705
+
+
+=================================================================
+  MODEL: cbow_dim200_win5_neg10  [CBOW]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        proposal                   0.7265
+                  consultation               0.7163
+                  maybe                      0.6868
+                  interdisciplinary          0.6779
+                  area                       0.6659
+
+  student         allowed                    0.8605
+                  candidate                  0.8600
+                  provided                   0.8555
+                  campus                     0.8546
+                  need                       0.8523
+
+  phd             indian                     0.8811
+                  school                     0.8783
+                  mtech                      0.8556
+                  ohio                       0.8464
+                  joining                    0.8423
+
+  exam            quiz                       0.9772
+                  itself                     0.9532
+                  stop                       0.9518
+                  just                       0.9517
+                  scheduled                  0.9503
+
+  grade           letter                     0.9544
+                  satisfactory               0.9437
+                  average                    0.9167
+                  point                      0.9106
+                  card                       0.9037
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    de                       0.9439
+    -> also:                          ds                       0.9371
+    -> also:                          linked                   0.9335
+
+  btech:undergraduate :: phd:?        admission                0.8439
+    -> also:                          programs                 0.8038
+    -> also:                          enrolled                 0.7801
+
+  lecture:course :: thesis:?          ph                       0.7435
+    -> also:                          program                  0.7340
+    -> also:                          switch                   0.7192
+
+  student:exam :: faculty:?           members                  0.8541
+    -> also:                          adjunct                  0.8527
+    -> also:                          standing                 0.8492
+
+
+=================================================================
+  MODEL: skipgram_dim100_win3_neg5  [Skip-gram]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        carrying                   0.6167
+                  proposal                   0.6068
+                  excellence                 0.6042
+                  library                    0.6003
+                  specific                   0.5792
+
+  student         opted                      0.7488
+                  already                    0.7392
+                  temporarily                0.7386
+                  withdraw                   0.7355
+                  convert                    0.7263
+
+  phd             mtech                      0.7765
+                  calcutta                   0.7682
+                  educational                0.7651
+                  jawaharlal                 0.7619
+                  ph                         0.7613
+
+  exam            quiz                       0.9484
+                  missed                     0.8827
+                  scheduled                  0.8754
+                  explaining                 0.8737
+                  admissible                 0.8686
+
+  grade           card                       0.8090
+                  points                     0.7885
+                  letter                     0.7836
+                  average                    0.7727
+                  weighted                   0.7689
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    preliminary              0.9115
+    -> also:                          ds                       0.8956
+    -> also:                          de                       0.8795
+
+  btech:undergraduate :: phd:?        enrolled                 0.6565
+    -> also:                          cancel                   0.6540
+    -> also:                          fulfillment              0.6372
+
+  lecture:course :: thesis:?          synopsis                 0.6073
+    -> also:                          indicated                0.5900
+    -> also:                          stand                    0.5869
+
+  student:exam :: faculty:?           members                  0.7442
+    -> also:                          visit                    0.6746
+    -> also:                          assisting                0.6528
+
+
+=================================================================
+  MODEL: skipgram_dim100_win5_neg5  [Skip-gram]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        excellence                 0.5796
+                  patent                     0.5758
+                  representative             0.5739
+                  undertook                  0.5665
+                  scholars                   0.5653
+
+  student         temporarily                0.7272
+                  stands                     0.7188
+                  withdraw                   0.7122
+                  considered                 0.6972
+                  herself                    0.6970
+
+  phd             calcutta                   0.7215
+                  ph                         0.7212
+                  suny                       0.7027
+                  jawaharlal                 0.7000
+                  nanyang                    0.6981
+
+  exam            quiz                       0.9365
+                  scheduled                  0.8791
+                  explaining                 0.8572
+                  missed                     0.8555
+                  break                      0.8443
+
+  grade           letter                     0.8028
+                  points                     0.7850
+                  card                       0.7842
+                  pass                       0.7828
+                  converted                  0.7793
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    preliminary              0.8092
+    -> also:                          branches                 0.8086
+    -> also:                          se                       0.7970
+
+  btech:undergraduate :: phd:?        administered             0.6064
+    -> also:                          cancel                   0.5952
+    -> also:                          short                    0.5798
+
+  lecture:course :: thesis:?          synopsis                 0.5889
+    -> also:                          indicated                0.5814
+    -> also:                          requisite                0.5593
+
+  student:exam :: faculty:?           members                  0.7332
+    -> also:                          scientists               0.6322
+    -> also:                          advisors                 0.6201
+
+
+=================================================================
+  MODEL: skipgram_dim200_win5_neg10  [Skip-gram]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        excellence                 0.5496
+                  representative             0.5434
+                  patent                     0.5393
+                  proposal                   0.5359
+                  landscaping                0.5359
+
+  student         temporarily                0.7116
+                  herself                    0.7016
+                  withdraw                   0.6976
+                  maintain                   0.6969
+                  stands                     0.6936
+
+  phd             calcutta                   0.7369
+                  jawaharlal                 0.7323
+                  nanyang                    0.7220
+                  ph                         0.7193
+                  australia                  0.7078
+
+  exam            quiz                       0.9412
+                  missed                     0.8643
+                  scheduled                  0.8623
+                  explaining                 0.8570
+                  fixed                      0.8382
+
+  grade           converted                  0.7757
+                  points                     0.7658
+                  weighted                   0.7557
+                  card                       0.7536
+                  averages                   0.7534
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    preliminary              0.8341
+    -> also:                          se                       0.8192
+    -> also:                          aidslxxx                 0.8099
+
+  btech:undergraduate :: phd:?        cancel                   0.6088
+    -> also:                          administered             0.6040
+    -> also:                          curricula                0.6019
+
+  lecture:course :: thesis:?          synopsis                 0.5893
+    -> also:                          requisite                0.5766
+    -> also:                          indicated                0.5634
+
+  student:exam :: faculty:?           members                  0.7498
+    -> also:                          advisors                 0.6201
+    -> also:                          scientists               0.6193
+
+
+=================================================================
+  MODEL: word2vec-google-news-300  [Pretrained]
+=================================================================
+
+  TOP-5 NEAREST NEIGHBORS (Cosine Similarity)
+
+  Word            Neighbor               Similarity
+-----------------------------------------------------------------
+  research        reseach                    0.7339
+                  Research                   0.6980
+                  reserach                   0.6359
+                  reasearch                  0.6348
+                  researches                 0.6243
+
+  student         students                   0.7295
+                  Student                    0.6707
+                  teacher                    0.6301
+                  stu_dent                   0.6241
+                  faculty                    0.6087
+
+  phd             Phd                        0.5160
+                  PhD                        0.4945
+                  PhDs                       0.4925
+                  Applied_Maths              0.4873
+                  PHd                        0.4856
+
+  exam            exams                      0.8880
+                  examinations               0.7957
+                  Exam                       0.7597
+                  entrance_exam              0.6918
+                  Exams                      0.6876
+
+  grade           grades                     0.7538
+                  eighth_grade               0.6705
+                  graders                    0.6609
+                  eighth_graders             0.6006
+                  grader                     0.5990
+
+
+  ANALOGY EXPERIMENTS  (A : B :: C : ?)
+
+  Analogy                             Top Result                Score
+-----------------------------------------------------------------
+  ug:btech :: pg:?                    Skipped -- not in vocab: ['btech']
+
+  btech:undergraduate :: phd:?        Skipped -- not in vocab: ['btech']
+
+  lecture:course :: thesis:?          theses                   0.4215
+    -> also:                          courses                  0.4003
+    -> also:                          Fuyrk                    0.3540
+
+  student:exam :: faculty:?           exams                    0.6538
+    -> also:                          examinations             0.6080
+    -> also:                          Exam                     0.5783
+
+
+
+=================================================================
+  SIDE-BY-SIDE COMPARISON
+=================================================================
+
+  Neighbors of 'research' across all models:
+
+  Model                                      #1                     #2                     #3
+  -----------------------------------------------------------------------------------------------
+  cbow_dim100_win3_neg5                      excellence (0.798)     consultation (0.776)   consisting (0.775)
+  cbow_dim100_win5_neg5                      proposal (0.773)       appoint (0.762)        expertise (0.752)
+  cbow_dim200_win5_neg10                     proposal (0.727)       consultation (0.716)   maybe (0.687)
+  skipgram_dim100_win3_neg5                  carrying (0.617)       proposal (0.607)       excellence (0.604)
+  skipgram_dim100_win5_neg5                  excellence (0.580)     patent (0.576)         representative (0.574)
+  skipgram_dim200_win5_neg10                 excellence (0.550)     representative (0.543) patent (0.539)
+  word2vec-google-news-300                   reseach (0.734)        Research (0.698)       reserach (0.636)
+
+  Neighbors of 'student' across all models:
+
+  Model                                      #1                     #2                     #3
+  -----------------------------------------------------------------------------------------------
+  cbow_dim100_win3_neg5                      need (0.910)           assistantship (0.903)  submit (0.903)
+  cbow_dim100_win5_neg5                      allowed (0.909)        assistantship (0.905)  restart (0.895)
+  cbow_dim200_win5_neg10                     allowed (0.860)        candidate (0.860)      provided (0.856)
+  skipgram_dim100_win3_neg5                  opted (0.749)          already (0.739)        temporarily (0.739)
+  skipgram_dim100_win5_neg5                  temporarily (0.727)    stands (0.719)         withdraw (0.712)
+  skipgram_dim200_win5_neg10                 temporarily (0.712)    herself (0.702)        withdraw (0.698)
+  word2vec-google-news-300                   students (0.729)       Student (0.671)        teacher (0.630)
+
+  Neighbors of 'phd' across all models:
+
+  Model                                      #1                     #2                     #3
+  -----------------------------------------------------------------------------------------------
+  cbow_dim100_win3_neg5                      mtech (0.923)          joining (0.920)        philosophy (0.916)
+  cbow_dim100_win5_neg5                      selected (0.909)       amendment (0.903)      mtech (0.889)
+  cbow_dim200_win5_neg10                     indian (0.881)         school (0.878)         mtech (0.856)
+  skipgram_dim100_win3_neg5                  mtech (0.776)          calcutta (0.768)       educational (0.765)
+  skipgram_dim100_win5_neg5                  calcutta (0.721)       ph (0.721)             suny (0.703)
+  skipgram_dim200_win5_neg10                 calcutta (0.737)       jawaharlal (0.732)     nanyang (0.722)
+  word2vec-google-news-300                   Phd (0.516)            PhD (0.494)            PhDs (0.493)
+
+  Neighbors of 'exam' across all models:
+
+  Model                                      #1                     #2                     #3
+  -----------------------------------------------------------------------------------------------
+  cbow_dim100_win3_neg5                      resubmit (0.953)       them (0.952)           scholarship (0.948)
+  cbow_dim100_win5_neg5                      quiz (0.958)           ordinarily (0.939)     fee (0.935)
+  cbow_dim200_win5_neg10                     quiz (0.977)           itself (0.953)         stop (0.952)
+  skipgram_dim100_win3_neg5                  quiz (0.948)           missed (0.883)         scheduled (0.875)
+  skipgram_dim100_win5_neg5                  quiz (0.937)           scheduled (0.879)      explaining (0.857)
+  skipgram_dim200_win5_neg10                 quiz (0.941)           missed (0.864)         scheduled (0.862)
+  word2vec-google-news-300                   exams (0.888)          examinations (0.796)   Exam (0.760)
+
+  Neighbors of 'grade' across all models:
+
+  Model                                      #1                     #2                     #3
+  -----------------------------------------------------------------------------------------------
+  cbow_dim100_win3_neg5                      letter (0.947)         card (0.942)           satisfactory (0.938)
+  cbow_dim100_win5_neg5                      satisfactory (0.957)   letter (0.957)         pass (0.938)
+  cbow_dim200_win5_neg10                     letter (0.954)         satisfactory (0.944)   average (0.917)
+  skipgram_dim100_win3_neg5                  card (0.809)           points (0.788)         letter (0.784)
+  skipgram_dim100_win5_neg5                  letter (0.803)         points (0.785)         card (0.784)
+  skipgram_dim200_win5_neg10                 converted (0.776)      points (0.766)         weighted (0.756)
+  word2vec-google-news-300                   grades (0.754)         eighth_grade (0.671)   graders (0.661)

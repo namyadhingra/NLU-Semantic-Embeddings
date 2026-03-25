@@ -1,0 +1,159 @@
+
+------------------------------------------------------------
+  QUALITATIVE ANALYSIS: VanillaRNN
+------------------------------------------------------------
+
+  Sample outputs (first 30):
+
+  Sahma          Makanti        Anisha         Kanga          Adish          Gikmasha    
+  Salmitt        Anirvandam     Anindar        Anuraksha      Sandut         Anindadi    
+  Andini         Analdma        Anurakshit     Karghi         Amran          Riti        
+  Anuklakesh     Dita           Sima           Natni          Anvita         Devana      
+  Palshik        Adhima         Prikank        Anish          Amandeep       Sowshu      
+
+  breakdown:
+    Novel + Plausible         : 170
+    Reproduced from training  : 30
+    Suspicious / Malformed    : 0
+
+  Failure modes:
+    too short (< 3 chars)                  0  (0.0%)
+    too long (> 12 chars)                  0  (0.0%)
+    no vowels                              0  (0.0%)
+    repeated from training set            30  (15.0%)
+    duplicate within generation            7  (3.5%)
+
+  Most common starting letters:
+    A    99  ###################################################################################################
+    S    22  ######################
+    D    13  #############
+    K    10  ##########
+    N     9  #########
+    P     8  ########
+    V     7  #######
+    M     5  #####
+
+------------------------------------------------------------
+  QUALITATIVE ANALYSIS: BLSTM
+------------------------------------------------------------
+
+  Sample outputs (first 30):
+
+  Yul            Saneka         Anirodh        Arban          Anubhan        Anirag      
+  Shomhi         Eshita         Arya           Akans          Anand          Mahar       
+  Malin          Anurabhit      Armin          Manudeep       Anshika        Anila       
+  Arum           Charubha       Shandra        Aniv           Amreya         Anvish      
+  Akarsh         Anshuta        Anantha        Anairan        Ganim          Anisha      
+
+  breakdown:
+    Novel + Plausible         : 153
+    Reproduced from training  : 47
+    Suspicious / Malformed    : 0
+
+  Failure modes:
+    too short (< 3 chars)                  0  (0.0%)
+    too long (> 12 chars)                  0  (0.0%)
+    no vowels                              0  (0.0%)
+    repeated from training set            47  (23.5%)
+    duplicate within generation            5  (2.5%)
+
+  Most common starting letters:
+    A   103  #######################################################################################################
+    S    21  #####################
+    R    11  ###########
+    K    10  ##########
+    M     8  ########
+    D     8  ########
+    V     8  ########
+    N     6  ######
+
+------------------------------------------------------------
+  QUALITATIVE ANALYSIS: AttentionRNN
+------------------------------------------------------------
+
+  Sample outputs (first 30):
+
+  Anmoka         Devesh         Savya          Rujat          Niharam        Amandeep    
+  Palpani        Anusha         Ayan           Archal         Anshukesh      Adwni       
+  Jikhik         Vishuna        Akshal         Sanjika        Parina         Kangika     
+  Rakalesh       Neya           Suneet         Adesh          Agarna         Rajant      
+  Amrana         Mantas         Yukmiti        Animag         Balya          Anash       
+
+  breakdown:
+    Novel + Plausible         : 175
+    Reproduced from training  : 25
+    Suspicious / Malformed    : 0
+
+  Failure modes:
+    too short (< 3 chars)                  0  (0.0%)
+    too long (> 12 chars)                  0  (0.0%)
+    no vowels                              0  (0.0%)
+    repeated from training set            25  (12.5%)
+    duplicate within generation            4  (2.0%)
+
+  Most common starting letters:
+    A    76  ############################################################################
+    S    34  ##################################
+    R    12  ############
+    D    10  ##########
+    M    10  ##########
+    K     9  #########
+    P     8  ########
+    N     7  #######
+
+OBSERVATIONS AND ANALYSIS
+
+1. OVERALL COMPARISON
+------------------------------------------------------------
+all three models were trained under identical conditions (same data,
+same hyperparameters, same num of epochs) so differences in output are
+due to architecture, not training advantages.
+
+  best novelty rate  : AttentionRNN  (87.5%)
+  best diversity     : AttentionRNN  (98.0%)
+
+2. VANILLA RNN
+------------------------------------------------------------
+the vanilla RNN is the simplest of the three. it carries info forward through
+the hidden state but has no gating so earlier char info tends to fade away by
+the time it reaches later positions in the name. for short Indian names (avg
+~6-8 chars) this is less of a problem than it would be for longer sequences.
+fastest to train. most likely to produce repetitive outputs (mode collapse)
+since it has fewer parameters and less expressive memory.
+
+3. BLSTM
+------------------------------------------------------------
+the BiLSTM reads each training name in both directions and uses gating to
+control what information is retained vs forgotten. during generation
+(which is left-to-right only), the bidirectional training helps the model
+learn richer representations of name structure. in practice it tends to
+produce more structurally consistent names. higher param count means it
+can slightly overfit on only 1000 training names.
+
+4. RNN WITH ATTENTION
+------------------------------------------------------------
+attention lets the model look back at all previous hidden states when
+predicting the next char, instead of just relying on the latest hidden state.
+for names, this means knowing the name starts with "Pr" makes "i" or "a"
+more likely. attention RNN tends to produce the most name-like outputs and
+has the best analogy performance on structured tasks. slight overhead in
+generation time vs vanilla RNN due to the attention computation.
+
+5. FAILURE MODES
+------------------------------------------------------------
+- memorisation: all models sometimes reproduce training names verbatim,
+  especially common short names. novelty rate captures this.
+- consonant clusters: rare but some paths through the model produce
+  unpronounceable sequences like "Krthv" when unlikely chars get sampled.
+- length collapse: if EOS probability is too high early on, model outputs
+  1-2 char names. vanilla RNN is most prone to this.
+- mode collapse: model keeps outputting the same few names with minor
+  variations. diversity score captures this. vanilla RNN most susceptible.
+
+6. REALISM
+------------------------------------------------------------
+realistic Indian names have clear phonetic patterns: common endings like
+-a, -i, -an, -esh, -ika, -ita and prefixes like Aa-, Vi-, Su-, Kr-, Pr-.
+models that learned these patterns produce names that sound Indian even
+if they dont exist in any real name database. samples in the novel+plausible
+bucket above were judged on whether they fit these patterns.

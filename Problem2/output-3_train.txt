@@ -1,0 +1,58 @@
+Loaded 1000 names from TrainingNames.txt
+Vocab size: 27
+Characters: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'u', 'v', 'w', 'y', 'z']
+
+Training on: cuda
+
+
+  Training: VanillaRNN  |  Parameters: 82,043
+  --------------------------------------------------
+  epoch   1/80  |  loss: 2.5657  |  time: 0.3s
+  epoch  10/80  |  loss: 1.9295  |  time: 1.3s
+  epoch  20/80  |  loss: 1.7416  |  time: 2.4s
+  epoch  30/80  |  loss: 1.5649  |  time: 3.6s
+  epoch  40/80  |  loss: 1.4378  |  time: 4.7s
+  epoch  50/80  |  loss: 1.3658  |  time: 6.1s
+  epoch  60/80  |  loss: 1.2949  |  time: 7.6s
+  epoch  70/80  |  loss: 1.2610  |  time: 8.6s
+  epoch  80/80  |  loss: 1.2165  |  time: 9.8s
+
+  Saved here -> models\VanillaRNN.pt
+
+  Training: BLSTM  |  Parameters: 608,635
+  --------------------------------------------------
+  epoch   1/80  |  loss: 2.3904  |  time: 0.4s
+  epoch  10/80  |  loss: 0.0115  |  time: 3.0s
+  epoch  20/80  |  loss: 0.0032  |  time: 5.9s
+  epoch  30/80  |  loss: 0.0022  |  time: 8.6s
+  epoch  40/80  |  loss: 0.0015  |  time: 11.5s
+  epoch  50/80  |  loss: 0.0011  |  time: 14.1s
+  epoch  60/80  |  loss: 0.0006  |  time: 17.1s
+  epoch  70/80  |  loss: 0.0005  |  time: 19.8s
+  epoch  80/80  |  loss: 0.0035  |  time: 22.6s
+
+  Saved here -> models\BLSTM.pt
+
+  Training: AttentionRNN  |  Parameters: 220,283
+  --------------------------------------------------
+  epoch   1/80  |  loss: 2.5336  |  time: 0.3s
+  epoch  10/80  |  loss: 0.7608  |  time: 2.2s
+  epoch  20/80  |  loss: 0.3852  |  time: 4.1s
+  epoch  30/80  |  loss: 0.2193  |  time: 5.5s
+  epoch  40/80  |  loss: 0.1497  |  time: 7.2s
+  epoch  50/80  |  loss: 0.1057  |  time: 8.6s
+  epoch  60/80  |  loss: 0.0758  |  time: 10.0s
+  epoch  70/80  |  loss: 0.0598  |  time: 11.5s
+  epoch  80/80  |  loss: 0.0517  |  time: 13.9s
+
+  Saved here -> models\AttentionRNN.pt
+
+  FINAL TRAINING LOSS
+  ---------------------------------------------
+  Model                  Final Loss   Best Loss
+  ---------------------------------------------
+  VanillaRNN                 1.2165      1.2165
+  BLSTM                      0.0035      0.0005
+  AttentionRNN               0.0517      0.0486
+
+All done. All models are now successfuly saved to models/

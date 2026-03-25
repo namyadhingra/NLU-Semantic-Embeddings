@@ -1,0 +1,50 @@
+EVALUATION OBSERVATIONS -- FROM-SCRATCH vs PRETRAINED
+=================================================================
+
+These observations compare our six custom Word2Vec models (3 CBOW + 3 Skip-gram) against a pretrained Word2Vec model (Google News 300-dim) on the same nearest-neighbor and analogy tasks.
+
+-----------------------------------------------------------------
+1. CBOW vs SKIP-GRAM: SIMILARITY SCORE RANGES
+-----------------------------------------------------------------
+
+CBOW models produced consistently higher cosine similarity scores (average top-1 similarity: 0.8956) compared to Skip-gram models (average top-1 similarity: 0.7588). 
+This is expected: CBOW averages context vectors, producing smoother, tightly clustered embeddings and higher raw similarity values. Skip-gram trains on individual context pairs and produces more spread-out embeddings -- lower scores do not mean worse quality.
+
+-----------------------------------------------------------------
+2. NEIGHBOR QUALITY: CUSTOM MODELS vs PRETRAINED
+-----------------------------------------------------------------
+
+Pretrained (Google News) neighbors reflect general-purpose semantics: e.g. 'research' -> 'researchers', 'study', 'findings'. Our custom models reflect IITJ domain-specific usage: 'research' -> 'proposal', 'presentation', 'excellence' -- terms that co-occur in IITJ regulations and faculty profile documents. For an institution-specific application, domain-trained embeddings are more contextually appropriate even if the corpus is smaller.
+
+-----------------------------------------------------------------
+3. WORD-LEVEL NEIGHBOR ANALYSIS
+-----------------------------------------------------------------
+
+'research': Consistently neighbored by 'proposal' and 'presentation' across models -- semantically meaningful since research proposals and presentations are tightly linked activities in an academic context. Skip-gram additionally surfaces 'patent' and 'excellence', suggesting it captures a slightly broader semantic field around research output.
+'student': Neighbors like 'candidate', 'eligible', 'allowed', 'registered' reflect the regulatory tone of the corpus (academic regulations, circulars). The model correctly associated 'student' with procedural/eligibility language rather than learning or classroom contexts -- because that's what the corpus is.
+'phd': Neighbor 'mtech' appearing across all models is a strong result -- both are postgraduate research programs that frequently co-occur in regulation documents. Neighbors like 'virginia', 'calcutta', 'jawaharlal' are university names from faculty profiles, suggesting the model partly treats 'phd' as a marker for institution names in that section of the corpus.
+'exam': The neighbor 'quiz' is semantically valid. However, other neighbors like 'fill', 'enabling', 'stop' are not meaningful -- 'exam' doesn't have a rich enough surrounding context in this regulation-heavy corpus to learn well-grounded neighbors.
+'grade': Neighbors 'letter', 'satisfactory', 'pass', 'converted', 'awarded' are all semantically coherent grading terms. This is the strongest per-word result across all models -- grade appears in very consistent contexts.
+
+-----------------------------------------------------------------
+4. ANALOGY EXPERIMENT ANALYSIS
+-----------------------------------------------------------------
+
+btech:undergraduate :: phd:? -- CBOW models return 'programs', 'fulfilment', 'admissions' (weakly meaningful). Expected: 'doctoral' or 'postgraduate'. Skip-gram with window=5 returns 'postgraduate' as the second result -- the most semantically correct answer seen across all models.
+lecture:course :: thesis:? -- Skip-gram models return 'synopsis' and 'defense', both directly related to a thesis. Strongest analogy result in the experiment. CBOW returns 'same', 'running', 'advise' -- mostly noise. Skip-gram better captures structural relationships between academic process terms.
+student:exam :: faculty:? -- All models return 'members' (i.e. faculty members), which is partially valid since it's a common phrase in the corpus. 'advisors' also appears as an alternate, which is semantically meaningful.
+
+-----------------------------------------------------------------
+5. EFFECT OF HYPERPARAMETERS
+-----------------------------------------------------------------
+
+Embedding dimension (100 vs 200): Increasing dimension did not meaningfully improve neighbor quality and in some cases slightly reduced similarity scores. Larger embeddings need more data to generalize -- our ~110k token corpus is at the lower end for dim=200.
+Context window (3 vs 5): window=5 produced slightly more topically diverse neighbors (e.g. 'expertise', 'interdisciplinary' for 'research' with CBOW win=5), capturing broader semantic associations. window=3 captures tighter syntactic/local relationships.
+Negative samples (5 vs 10): Modest effect at this scale. More negatives means harder training signal which can sharpen representations, but the benefit is more noticeable with larger corpora.
+
+-----------------------------------------------------------------
+6. OVERALL ASSESSMENT
+-----------------------------------------------------------------
+
+The models have learned a degree of domain-relevant semantic structure given the corpus size. Words central to academic regulations ('grade', 'student', 'research') show more meaningful neighborhoods than peripheral words ('exam'). Skip-gram with window=5 produced the most interpretable analogy results, consistent with its known advantage on smaller, domain-specific corpora.
+Key advantage of our custom models over pretrained: they capture domain vocabulary and abbreviations specific to IITJ that a general news-trained model simply won't have seen. Key disadvantage: weaker generalization for low-frequency words due to corpus size. A fine-tuned pretrained model would likely give the best of both worlds.

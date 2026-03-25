@@ -1,0 +1,36 @@
+PREPROCESSING LOG
+========================================
+
+FINAL MASTER CORPUS (corpus.txt): 130518 total tokens
+
+
+========================================
+       DATASET STATISTICS
+========================================
+  Total documents : 60
+  Total tokens    : 130518
+  Vocabulary size : 7942
+========================================
+
+  Top 20 most frequent words:
+
+    the                  7001
+    of                   5048
+    and                  4102
+    to                   2647
+    in                   2565
+    for                  2377
+    be                   1365
+    student              1123
+    course               1069
+    tech                 1026
+    or                   915
+    by                   897
+    will                 816
+    ph                   787
+    on                   766
+    is                   755
+    lectures             748
+    at                   726
+    with                 720
+    students             704
