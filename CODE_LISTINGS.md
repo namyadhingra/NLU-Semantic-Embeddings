@@ -311,16 +311,8 @@ Beyond accuracy metrics, generation quality requires multiple perspectives. A si
 
 1. **Before Submission**: Verify all code listings are syntactically correct
    ```bash
-   cd c:\Namya\IITJSem6\NLU\Assignment2
+   cd c:\Namya\IITJSem6\NLU\NLU-Semantic-Embeddings
    python -m py_compile Problem1/*.py Problem2/*.py
    ```
 
 2. **While Reading Report**: Open original `.py` files alongside PDF for full context
-
-3. **For Grading Comments**: Code is self-documenting; minimal additional comments needed if parameter names are clear
-
-4. **Future Reference**: Save PDF and code together for portfolio
-
----
-
-Last Updated: [Current Session]
